@@ -5,8 +5,9 @@ import lombok.Data;
 import javax.persistence.*;
 
 @Entity
+@Data
 @Table(name="RESTAURANT")
-public @Data class Restaurant {
+public class Restaurant {
 
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
