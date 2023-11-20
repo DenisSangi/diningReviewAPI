@@ -1,5 +1,6 @@
 package com.example.diningReviewAPI.entities;
 
+import com.example.diningReviewAPI.enums.StatusType;
 import lombok.Data;
 
 import javax.persistence.*;
@@ -34,8 +35,8 @@ public class DiningReview {
     @Column(name ="COMMENTARY")
     private String commentary;
 
-    private enum Status {
-        SUBMITTED, PENDING, ACCEPTED, REJECTED
-    }
+    @Column(name="STATUS")
+    @Enumerated(EnumType.STRING)
+    private StatusType status;
 
 }

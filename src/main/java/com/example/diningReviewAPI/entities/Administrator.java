@@ -3,7 +3,9 @@ package com.example.diningReviewAPI.entities;
 import lombok.Data;
 
 @Data
-public class AdminAcceptance {
+public class Administrator {
 
     private Boolean reviewAcceptedByAdmin;
+    private DiningReview diningReview;
+
 }
