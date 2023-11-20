@@ -1,4 +1,4 @@
-package com.example.diningReviewAPI.model;
+package com.example.diningReviewAPI.entities;
 
 import lombok.Data;
 
@@ -13,8 +13,8 @@ public class User {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="USER_NAME", unique=true)
-    private String userName;
+    @Column(name="NAME", unique=true)
+    private String name;
 
     @Column(name="USER_CITY")
     private String userCity;

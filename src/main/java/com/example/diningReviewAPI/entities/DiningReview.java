@@ -1,4 +1,4 @@
-package com.example.diningReviewAPI.model;
+package com.example.diningReviewAPI.entities;
 
 import lombok.Data;
 
@@ -14,9 +14,9 @@ public class DiningReview {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="USER_ID", unique = true)
-    @JoinColumn(name="USER", referencedColumnName="ID")
-    private Long userId;
+    @Column(name="USER_NAME", unique = true)
+    @JoinColumn(name="USER", referencedColumnName="NAME")
+    private Long userName;
 
     @Column(name="RESTAURANT_ID", unique=true)
     @JoinColumn(name="RESTAURANT", referencedColumnName="ID")

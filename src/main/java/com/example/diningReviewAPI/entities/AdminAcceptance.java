@@ -1,4 +1,4 @@
-package com.example.diningReviewAPI.model;
+package com.example.diningReviewAPI.entities;
 
 import lombok.Data;
 
