@@ -1,6 +1,6 @@
 package com.example.diningReviewAPI.entities;
 
-import com.example.diningReviewAPI.enums.StatusType;
+import com.example.diningReviewAPI.enums.Status;
 import lombok.Data;
 
 import javax.persistence.*;
@@ -37,6 +37,6 @@ public class DiningReview {
 
     @Column(name="STATUS")
     @Enumerated(EnumType.STRING)
-    private StatusType status;
+    private Status status;
 
 }

@@ -1,6 +1,6 @@
 package com.example.diningReviewAPI.enums;
 
-public enum StatusType {
+public enum Status {
     SUBMITTED,
     PENDING,
     ACCEPTED,

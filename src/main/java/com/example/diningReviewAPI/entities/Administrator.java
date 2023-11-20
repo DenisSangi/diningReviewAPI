@@ -6,6 +6,4 @@ import lombok.Data;
 public class Administrator {
 
     private Boolean reviewAcceptedByAdmin;
-    private DiningReview diningReview;
-
 }
