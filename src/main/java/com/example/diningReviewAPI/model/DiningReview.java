@@ -34,4 +34,8 @@ public class DiningReview {
     @Column(name ="COMMENTARY")
     private String commentary;
 
+    private enum Status {
+        SUBMITTED, PENDING, ACCEPTED, REJECTED
+    }
+
 }
