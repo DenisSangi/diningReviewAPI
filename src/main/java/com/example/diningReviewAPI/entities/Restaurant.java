@@ -13,26 +13,22 @@ public class Restaurant {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="RESTAURANT_NAME")
-    private String restaurantName;
+    @Column(name="NAME", unique=true)
+    private String name;
 
-    @Column(name="RESTAURANT_ADDRESS")
-    private String restaurantAddress;
+    @Column(name="ZIP_CODE", unique=true)
+    private String zipCode;
 
-    @Column(name="RESTAURANT_PHONE")
-    private String restaurantPhone;
+    @Column(name="ALLERGY_PEANUT_SCORE")
+    private Float allergyPeanutScore;
 
-    @Column(name="RESTAURANT_PEANUT_SCORE")
-    private Float restaurantPeanutScore;
+    @Column(name="ALLERGY_EGG_SCORE")
+    private Float allergyEggScore;
 
-    @Column(name="RESTAURANT_EGG_SCORE")
-    private Float restaurantEggScore;
+    @Column(name="ALLERGY_DAIRY_SCORE")
+    private Float allergyDairyScore;
 
-    @Column(name="RESTAURANT_DAIRY_SCORE")
-    private Float restaurantDairyScore;
-
-    @Column(name="RESTAURANT_OVERALL_SCORE")
-    private Float restaurantOverallScore;
-
+    @Column(name="OVERALL_SCORE")
+    private Float overallScore;
 
 }

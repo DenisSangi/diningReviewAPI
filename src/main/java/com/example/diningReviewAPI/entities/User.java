@@ -16,22 +16,22 @@ public class User {
     @Column(name="NAME", unique=true)
     private String name;
 
-    @Column(name="USER_CITY")
-    private String userCity;
+    @Column(name="CITY")
+    private String city;
 
-    @Column(name="USER_STATE")
-    private String userState;
+    @Column(name="STATE")
+    private String state;
 
-    @Column(name="USER_ZIPCODE")
-    private Integer userZipcode;
+    @Column(name="ZIPCODE")
+    private Integer zipcode;
 
-    @Column(name="HAS_PEANUT_ALLERGIE")
-    private Boolean hasPeanutAllergie;
+    @Column(name="PEANUT_ALLERGY")
+    private Boolean hasPeanutAllergy;
 
-    @Column(name="HAS_EGG_ALLERGIE")
-    private Boolean hasEggAllergie;
+    @Column(name="EGG_ALLERGY")
+    private Boolean hasEggAllergy;
 
-    @Column(name ="HAS_DAIRY_ALLERGIE")
-    private Boolean hasDairyAllergie;
+    @Column(name ="DAIRY_ALLERGY")
+    private Boolean hasDairyAllergy;
 
 }
