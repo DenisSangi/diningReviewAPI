@@ -1,4 +1,4 @@
-package com.example.diningReviewAPI.entities;
+package com.example.diningReviewAPI.model;
 
 import com.example.diningReviewAPI.enums.Status;
 import lombok.Data;

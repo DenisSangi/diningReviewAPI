@@ -1,4 +1,4 @@
-package com.example.diningReviewAPI.entities;
+package com.example.diningReviewAPI.model;
 
 import lombok.Data;
 
@@ -17,7 +17,7 @@ public class Restaurant {
     private String name;
 
     @Column(name="ZIP_CODE", unique=true)
-    private String zipCode;
+    private String zipcode;
 
     @Column(name="ALLERGY_PEANUT_SCORE")
     private Float allergyPeanutScore;

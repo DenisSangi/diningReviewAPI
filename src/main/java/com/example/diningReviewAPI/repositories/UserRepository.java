@@ -1,9 +1,8 @@
 package com.example.diningReviewAPI.repositories;
 
-import com.example.diningReviewAPI.entities.User;
+import com.example.diningReviewAPI.model.User;
 import org.springframework.data.repository.CrudRepository;
 
-import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends CrudRepository<User, Integer>

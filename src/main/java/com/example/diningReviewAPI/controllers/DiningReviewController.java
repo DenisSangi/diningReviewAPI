@@ -1,8 +1,8 @@
 package com.example.diningReviewAPI.controllers;
 
-import com.example.diningReviewAPI.entities.DiningReview;
-import com.example.diningReviewAPI.entities.Restaurant;
-import com.example.diningReviewAPI.entities.User;
+import com.example.diningReviewAPI.model.DiningReview;
+import com.example.diningReviewAPI.model.Restaurant;
+import com.example.diningReviewAPI.model.User;
 import com.example.diningReviewAPI.enums.Status;
 import com.example.diningReviewAPI.repositories.DiningReviewRepository;
 import com.example.diningReviewAPI.repositories.RestaurantRepository;
@@ -40,8 +40,14 @@ public class DiningReviewController {
     }
 
     @PostMapping("/user/create")
-    public User addUser(@RequestBody User user) {
-        return this.userRepository.save(user);
+    public User addUser(@RequestBody User user) throws Exception {
+        Optional<User> userToAddOptional = this.userRepository.findByName(user.getName());
+
+        if (userToAddOptional.isPresent()) {
+            throw new Exception("User already exists");
+        } else {
+            return this.userRepository.save(user);
+        }
     }
 
     @PutMapping("/user/update/{name}")
@@ -129,7 +135,7 @@ public class DiningReviewController {
         }
         DiningReview diningReviewToReject = reviewToRejectOptional.get();
         if (diningReviewToReject.getStatus() == PENDING || diningReviewToReject.getStatus() == SUBMITTED) {
-            diningReviewToReject.setStatus(ACCEPTED);
+            diningReviewToReject.setStatus(REJECTED);
             this.diningReviewRepository.save(diningReviewToReject);
         }
         return diningReviewToReject;
@@ -143,6 +149,39 @@ public class DiningReviewController {
     @GetMapping("/restaurant")
     public Iterable<Restaurant> getAllRestaurant() {
         return this.restaurantRepository.findAll();
+    }
+
+    @PostMapping("/restaurant")
+    public Restaurant addRestaurant(@RequestBody Restaurant restaurant) throws Exception {
+        Optional<Restaurant> restaurantToAddOptional = this.restaurantRepository.getByNameAndZipCode(restaurant.getName(), restaurant.getZipcode());
+        if (restaurantToAddOptional.isPresent()) {
+            throw new Exception("Restaurant already exists");
+        } else {
+            return this.restaurantRepository.save(restaurant);
+        }
+    }
+
+    @GetMapping("/restaurant/{id}")
+    public Optional<Restaurant> findRestaurantById(@PathVariable("id") Long id) {
+        return this.restaurantRepository.getById(id);
+    }
+
+    @GetMapping("restaurant/search")
+    public List<Restaurant> searchRestaurant(@RequestParam(required = false) String zipcode, @RequestParam(required = false) Float allergyPeanutScore, @RequestParam(required = false) Float allergyEggScore, @RequestParam(required = false) Float allergyDairyScore) throws Exception {
+        List<Restaurant> restaurantList = null;
+        if (Objects.nonNull(zipcode)) {
+            if (Objects.nonNull(allergyPeanutScore)) {
+                restaurantList = this.restaurantRepository.getByZipCodeOrderByDesc(zipcode);
+            } else if (Objects.nonNull(allergyDairyScore)) {
+                restaurantList = this.restaurantRepository.getByZipCodeOrderByDesc(zipcode);
+            } else if (Objects.nonNull(allergyEggScore)) {
+                restaurantList = this.restaurantRepository.getByZipCodeOrderByDesc(zipcode);
+            }
+        }
+        else {
+            throw new Exception("This query is not supported! Try a different combination of search parameters.");
+        }
+        return restaurantList;
     }
 
 }
