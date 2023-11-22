@@ -10,9 +10,9 @@ import java.util.Optional;
 
 public interface DiningReviewRepository extends CrudRepository<DiningReview, Integer> {
 
-    DiningReview submitReview(DiningReview diningReview);
+    //DiningReview submitReview(DiningReview diningReview);
     public List<DiningReview> getByStatusIsPending();
-    DiningReview approveReview();
-    DiningReview rejectReview();
-    public List<DiningReview> getByRestaurantIdAndStatusIsApproved(Long restaurantId, Status status);
+    //DiningReview approveReview();
+    //DiningReview rejectReview();
+    public List<DiningReview> getByRestaurantIdAndStatusIsAccepted(Long restaurantId, Status status);
 }

@@ -3,6 +3,7 @@ package com.example.diningReviewAPI.controllers;
 import com.example.diningReviewAPI.entities.DiningReview;
 import com.example.diningReviewAPI.entities.Restaurant;
 import com.example.diningReviewAPI.entities.User;
+import com.example.diningReviewAPI.enums.Status;
 import com.example.diningReviewAPI.repositories.DiningReviewRepository;
 import com.example.diningReviewAPI.repositories.RestaurantRepository;
 import com.example.diningReviewAPI.repositories.UserRepository;
@@ -11,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+
+import static com.example.diningReviewAPI.enums.Status.*;
 
 @RestController
 @RequestMapping("/api/dining_reviews")
@@ -38,8 +41,7 @@ public class DiningReviewController {
 
     @PostMapping("/user/create")
     public User addUser(@RequestBody User user) {
-        User newUser = this.userRepository.save(user);
-        return newUser;
+        return this.userRepository.save(user);
     }
 
     @PutMapping("/user/update/{name}")
@@ -85,10 +87,57 @@ public class DiningReviewController {
         return userToDelete;
     }
 
-
     @GetMapping("/review")
     public Iterable<DiningReview> getAllDiningReviews() {
         return this.diningReviewRepository.findAll();
+    }
+
+    @GetMapping("/review/{id}")
+    public Optional<DiningReview> getReviewById(@PathVariable("id") Long id) {
+        return this.diningReviewRepository.findById(Math.toIntExact(id));
+    }
+
+    @PostMapping("review/create")
+    public DiningReview addReview(@RequestBody DiningReview diningReview) {
+        return this.diningReviewRepository.save(diningReview);
+    }
+
+    @GetMapping("review/status_pending")
+    public Iterable<DiningReview> getAllPendingReviews() {
+        return this.diningReviewRepository.getByStatusIsPending();
+    }
+
+    @PutMapping("/review/{id}/approve")
+    public DiningReview approveReview(@PathVariable("id") Long id) {
+        Optional<DiningReview> reviewToApproveOptional = this.diningReviewRepository.findById(Math.toIntExact(id));
+        if (!reviewToApproveOptional.isPresent()) {
+            return null;
+        }
+        DiningReview diningReviewToApprove = reviewToApproveOptional.get();
+        if (diningReviewToApprove.getStatus() == PENDING || diningReviewToApprove.getStatus() == SUBMITTED) {
+            diningReviewToApprove.setStatus(ACCEPTED);
+            this.diningReviewRepository.save(diningReviewToApprove);
+        }
+        return diningReviewToApprove;
+    }
+
+    @PutMapping("/review/{id}/reject")
+    public DiningReview rejectReview(@PathVariable("id") Long id) {
+        Optional<DiningReview> reviewToRejectOptional = this.diningReviewRepository.findById(Math.toIntExact(id));
+        if (!reviewToRejectOptional.isPresent()) {
+            return null;
+        }
+        DiningReview diningReviewToReject = reviewToRejectOptional.get();
+        if (diningReviewToReject.getStatus() == PENDING || diningReviewToReject.getStatus() == SUBMITTED) {
+            diningReviewToReject.setStatus(ACCEPTED);
+            this.diningReviewRepository.save(diningReviewToReject);
+        }
+        return diningReviewToReject;
+    }
+
+    @GetMapping("/review/accepted/restaurant/{restaurantId}")
+    public Iterable<DiningReview> searchRestaurantByIdAndStatusIsAccepted(@PathVariable("restaurantId") Long restaurantId, @RequestParam Status status) {
+        return this.diningReviewRepository.getByRestaurantIdAndStatusIsAccepted(restaurantId, ACCEPTED);
     }
 
     @GetMapping("/restaurant")
